@@ -62,9 +62,6 @@ int main(int argc, char *argv[]) {
     const QString interFamily = registerFontFile(":/fonts/Inter.ttf");
     const QString poppinsFamily = registerFontDirectory(":/fonts/Poppins");
 
-    qDebug() << "Inter family:" << interFamily;
-    qDebug() << "Poppins family:" << poppinsFamily;
-
     if (!interFamily.isEmpty()) {
         QFont defaultFont(interFamily);
         app.setFont(defaultFont);

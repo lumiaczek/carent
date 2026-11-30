@@ -23,7 +23,6 @@
 
         L.marker([52.4095, 16.9320]).addTo(map);
 
-        // Spróbuj najpierw OSM, a przy błędzie ładowania kafelków przełącz na CartoDB
         const osmLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '&copy; OpenStreetMap'
@@ -35,7 +34,6 @@
             if (!switchedToFallback) {
                 switchedToFallback = true;
                 map.removeLayer(osmLayer);
-                fallbackLayer.addTo(map);
             }
         });
 

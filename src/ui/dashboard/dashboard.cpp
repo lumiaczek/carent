@@ -4,10 +4,8 @@
 #include <QGraphicsDropShadowEffect>
 #include <QHBoxLayout>
 #include <QHeaderView>
-#include <QIcon>
 #include <QLabel>
 #include <QPainter>
-#include <QPixmap>
 #include <QStyle>
 #include <QVBoxLayout>
 
@@ -174,9 +172,9 @@ void DashboardWindow::populateTables() {
     int totalVehicles = data.totalVehicles();
 
     ui->chartPlaceholder->setText(QString("%1\nPojazdów").arg(totalVehicles));
-    ui->legFree->setText(QString("🟦  Wolne - %1").arg(data.availableCount));
-    ui->legRented->setText(QString("🟩  Wynajęte - %1").arg(data.rentedCount));
-    ui->legRepair->setText(QString("🟧  Naprawa - %1").arg(data.serviceCount));
+    ui->legFree->setText(QString(" Wolne - %1").arg(data.availableCount));
+    ui->legRented->setText(QString(" Wynajęte - %1").arg(data.rentedCount));
+    ui->legRepair->setText(QString(" Naprawa - %1").arg(data.serviceCount));
 
     ui->lblClientsKpiVal->setText(QString("%1").arg(data.clients.size()));
     ui->lblRentalsKpiVal->setText(QString("%1").arg(data.rentals.size()));

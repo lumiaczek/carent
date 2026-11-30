@@ -29,16 +29,13 @@
 
    <item>
     <layout class="QHBoxLayout" name="headerLayout">
-     <item>
-      <widget class="QLabel" name="lblTitle">
-       <property name="text">
-        <string>Śledzenie pojazdów (Mapa)</string>
-       </property>
-       <property name="cssClass" stdset="0">
-        <string>SectionTitle</string>
-       </property>
-      </widget>
-     </item>
+<item>
+        <widget class="QLabel" name="Breadcrumb">
+         <property name="text">
+          <string>&lt;span style=&quot;color: #8c98a4;&quot;&gt;Carent /&lt;/span&gt; &lt;b&gt;Śledź&lt;/b&gt;</string>
+         </property>
+        </widget>
+       </item>
      <item>
       <spacer name="headerSpacer">
        <property name="orientation">

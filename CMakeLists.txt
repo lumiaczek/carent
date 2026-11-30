@@ -21,6 +21,9 @@ qt_add_executable(SymulatorWypozyczalni
     src/ui/track/track.cpp
     src/ui/track/track.h
     src/ui/track/track.ui
+    src/ui/fleet/fleet.ui
+    src/ui/fleet/fleet.cpp
+    src/ui/fleet/fleet.h
     src/database/DatabaseManager.cpp
     src/database/DatabaseManager.h
     src/core/vehicles/Vehicle.cpp

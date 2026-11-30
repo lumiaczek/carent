@@ -1,6 +1,7 @@
 #pragma once
 
 #include "track.h"
+#include "../fleet/fleet.h"
 #include <QMainWindow>
 #include <QStackedWidget>
 #include <QTableWidget>
@@ -24,6 +25,7 @@ private:
     void applyShadow(QWidget *widget);
     QStackedWidget *stack = nullptr;
     carent::ui::TrackWidget *trackPage = nullptr;
+    carent::ui::FleetWidget *fleetPage = nullptr;
     void setupNavigation();
     void setupTable(QTableWidget *table);
     QWidget *createBadge(const QString &text, const QString &bgColor, const QString &textColor);

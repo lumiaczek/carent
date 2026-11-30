@@ -4,6 +4,7 @@
 #include <DatabaseManager.h>
 #include <QApplication>
 #include <QDebug>
+#include <QDir>
 #include <QDirIterator>
 #include <QFile>
 #include <QFont>
@@ -12,8 +13,10 @@
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
+#include <QStandardPaths>
 #include <QTextStream>
 #include <QWidget>
+#include <QtGlobal>
 
 namespace {
 
@@ -51,7 +54,10 @@ QString registerFontDirectory(const QString &dirPath) {
 #include "DatabaseSeeder.h"
 
 int main(int argc, char *argv[]) {
+    qputenv("QTWEBENGINE_CHROMIUM_FLAGS",
+            "--no-sandbox --disable-gpu --use-gl=angle --use-angle=swiftshader-webgl --enable-webgl --ignore-gpu-blocklist");
     QApplication app(argc, argv);
+    app.setApplicationName("Carent");
 
     const QString interFamily = registerFontFile(":/fonts/Inter.ttf");
     const QString poppinsFamily = registerFontDirectory(":/fonts/Poppins");
@@ -64,8 +70,18 @@ int main(int argc, char *argv[]) {
         app.setFont(defaultFont);
     }
 
+    const QString databaseDirectory =
+        QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    if (databaseDirectory.isEmpty() || !QDir().mkpath(databaseDirectory)) {
+        qCritical() << "Nie można utworzyć katalogu na dane aplikacji:" << databaseDirectory;
+        return 1;
+    }
+
+    const QString databasePath = QDir(databaseDirectory).filePath("test.db");
+    qInfo() << "Otwieranie bazy danych:" << databasePath;
+
     static DatabaseManager &db_manager = DatabaseManager::instance();
-    if (!db_manager.conn_open("test.db")) {
+    if (!db_manager.conn_open(databasePath)) {
         return 1;
     }
     qDebug() << "Correct initalization";

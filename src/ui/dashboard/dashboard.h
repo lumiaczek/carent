@@ -1,10 +1,11 @@
 #pragma once
 
+#include "track.h"
 #include <QMainWindow>
+#include <QStackedWidget>
 #include <QTableWidget>
 
 #include "DashboardService.h"
-
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,6 +22,9 @@ public:
 private:
     Ui::DashboardWindow *ui;
     void applyShadow(QWidget *widget);
+    QStackedWidget *stack = nullptr;
+    carent::ui::TrackWidget *trackPage = nullptr;
+    void setupNavigation();
     void setupTable(QTableWidget *table);
     QWidget *createBadge(const QString &text, const QString &bgColor, const QString &textColor);
     void populateTables();

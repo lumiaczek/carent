@@ -8,12 +8,16 @@
 #include <QLabel>
 #include <QPainter>
 #include <QPixmap>
+#include <QStyle>
+#include <QVBoxLayout>
 
 using namespace carent::ui;
 
 DashboardWindow::DashboardWindow(DashboardService *service, QWidget *parent)
     : QMainWindow(parent), ui(new Ui::DashboardWindow), service(service) {
     ui->setupUi(this);
+
+    setupNavigation();
 
     QList<QWidget *> cards = {
         ui->cardIncome, ui->cardCosts, ui->cardClientsKpi, ui->cardRentalsKpi,
@@ -45,6 +49,55 @@ DashboardWindow::DashboardWindow(DashboardService *service, QWidget *parent)
 
 DashboardWindow::~DashboardWindow() {
     delete ui;
+}
+
+void DashboardWindow::setupNavigation() {
+    stack = new QStackedWidget(this);
+
+    auto *dashboardPage = new QWidget(stack);
+    auto *dashboardPageLayout = new QVBoxLayout(dashboardPage);
+    dashboardPageLayout->setContentsMargins(0, 0, 0, 0);
+    dashboardPageLayout->setSpacing(24);
+
+    ui->contentLayout->removeWidget(ui->Breadcrumb);
+    ui->contentLayout->removeItem(ui->statsLayout);
+    ui->contentLayout->removeItem(ui->gridLayout);
+
+    dashboardPageLayout->addWidget(ui->Breadcrumb);
+    dashboardPageLayout->addLayout(ui->statsLayout);
+    dashboardPageLayout->addLayout(ui->gridLayout);
+
+    trackPage = new TrackWidget(stack);
+
+    stack->addWidget(dashboardPage); // index 0
+    stack->addWidget(trackPage);     // index 1
+
+    ui->contentLayout->addWidget(stack);
+
+    const QList<QPushButton *> allNavButtons = {
+        ui->btnDashboard, ui->btnNotifications, ui->btnFleet, ui->btnClients,
+        ui->btnFinance, ui->btnTrack, ui->btnWorkshop, ui->btnSettings};
+
+    auto setActiveNav = [this, allNavButtons](QPushButton *activeBtn, const QString &breadcrumbTitle) {
+        for (QPushButton *btn : allNavButtons) {
+            btn->setProperty("active", btn == activeBtn);
+            btn->style()->unpolish(btn);
+            btn->style()->polish(btn);
+        }
+        ui->Breadcrumb->setText(
+            QString(R"(<span style="color: #8c98a4;">Carent /</span> <b>%1</b>)").arg(breadcrumbTitle));
+    };
+
+    connect(ui->btnDashboard, &QPushButton::clicked, this, [this, setActiveNav]() {
+        stack->setCurrentIndex(0);
+        setActiveNav(ui->btnDashboard, "Dashboard");
+    });
+
+    connect(ui->btnTrack, &QPushButton::clicked, this, [this, setActiveNav]() {
+        stack->setCurrentIndex(1);
+        setActiveNav(ui->btnTrack, "Śledź");
+        trackPage->refreshPositions();
+    });
 }
 
 void DashboardWindow::applyShadow(QWidget *widget) {
@@ -84,9 +137,6 @@ void DashboardWindow::populateTables() {
 
     ui->tableRentals->clearContents();
     ui->tableRentals->setRowCount(data.rentals.size());
-    struct RentalRow {
-        QString car, client, plate, days, bg, fg;
-    };
 
     for (int i = 0; i < data.rentals.size(); ++i) {
         const auto &r = data.rentals[i];

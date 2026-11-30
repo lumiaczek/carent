@@ -8,7 +8,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Sql Svg)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Sql Svg WebEngineWidgets)
 
 qt_add_executable(SymulatorWypozyczalni
     src/main.cpp
@@ -18,6 +18,9 @@ qt_add_executable(SymulatorWypozyczalni
     src/ui/dashboard/dashboard.cpp
     src/ui/dashboard/dashboard.h
     src/ui/dashboard/dashboard.ui
+    src/ui/track/track.cpp
+    src/ui/track/track.h
+    src/ui/track/track.ui
     src/database/DatabaseManager.cpp
     src/database/DatabaseManager.h
     src/core/vehicles/Vehicle.cpp
@@ -41,11 +44,18 @@ qt_add_resources(SymulatorWypozyczalni "styles"
     FILES src/ui/dashboard/style.qss
 )
 
+qt_add_resources(SymulatorWypozyczalni "map_assets"
+    PREFIX "/"
+    BASE "src/services/map"
+    FILES src/services/map/index.html
+)
+
 target_include_directories(SymulatorWypozyczalni PRIVATE 
     src/core 
     src/services 
     src/ui
     src/ui/dashboard
+    src/ui/track
 )
 
 target_link_libraries(SymulatorWypozyczalni PRIVATE
@@ -54,5 +64,6 @@ target_link_libraries(SymulatorWypozyczalni PRIVATE
     Qt6::Widgets
     Qt6::Network
     Qt6::Sql
+    Qt6::WebEngineWidgets
     Qt6::Svg
 )

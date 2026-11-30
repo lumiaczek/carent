@@ -1,7 +1,6 @@
 #include "track.h"
 #include "ui_track.h"
 #include <QDateTime>
-#include <QDebug>
 #include <QUrl>
 #include <QWebEngineSettings>
 #include <QWebEngineView>
@@ -24,10 +23,6 @@ TrackWidget::TrackWidget(QWidget *parent)
 
     connect(ui->btnRefresh, &QPushButton::clicked, this, &TrackWidget::onRefreshClicked);
 
-    connect(webView, &QWebEngineView::loadFinished, this, [this](bool ok) {
-        qDebug() << "Map loadFinished:" << ok << "url:" << webView->url() << "size:" << webView->size();
-    });
-
     webView->setUrl(QUrl("qrc:/index.html"));
     refreshPositions();
 }
@@ -40,7 +35,6 @@ void TrackWidget::refreshPositions() {
     ++refreshCounter;
     if (webView && webView->page()) {
         const QString now = QDateTime::currentDateTime().toString("HH:mm:ss");
-        qDebug() << "TrackWidget refreshPositions #" << refreshCounter << "at" << now;
         // Przykład wywołania funkcji w JS, jeśli zdefiniujesz ją w index.html:
         // webView->page()->runJavaScript(
         //     QString("window.refreshMap && window.refreshMap(%1, '%2');").arg(refreshCounter).arg(now));

@@ -125,3 +125,75 @@ QTableWidget::item {
     border-bottom: 1px solid #f1f3f5;
     padding-left: 8px;
 }
+Q/* Ujednolicone przyciski dla całej aplikacji i modali */
+QPushButton[cssClass="BtnBlue"], #ActionBtnBlue, #btnRefresh {
+    background-color: #4a7c9b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+QPushButton[cssClass="BtnBlue"]:hover, #ActionBtnBlue:hover, #btnRefresh:hover {
+    background-color: #3b6680;
+}
+
+QPushButton[cssClass="BtnGreen"], #ActionBtnGreen {
+    background-color: #2e9f63;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+QPushButton[cssClass="BtnGreen"]:hover, #ActionBtnGreen:hover {
+    background-color: #258552;
+}
+
+QPushButton[cssClass="BtnSecondary"] {
+    background-color: #f1f3f5;
+    color: #495057;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+QPushButton[cssClass="BtnSecondary"]:hover {
+    background-color: #e9ecef;
+}
+
+/* Spójny wygląd okien modalnych i formularzy */
+QDialog {
+    background-color: #ffffff;
+}
+
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    color: #212529;
+}
+
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus {
+    border: 1px solid #4a7c9b;
+    background-color: #ffffff;
+}
+
+QComboBox::drop-down {
+    border: none;
+    padding-right: 8px;
+}
+
+QCheckBox {
+    font-size: 13px;
+    color: #495057;
+    spacing: 8px;
+}

@@ -108,50 +108,7 @@ void DashboardWindow::setupNavigation() {
     });
 }
 
-namespace carent::ui {
-
-FleetWidget::FleetWidget(DashboardService *service, QWidget *parent)
-    : QWidget(parent), ui(nullptr) {
-    auto *layout = new QVBoxLayout(this);
-    auto *header = new QHBoxLayout;
-    auto *title = new QLabel("Flota", this);
-    auto *refreshButton = new QPushButton("Odśwież flotę", this);
-    auto *table = new QTableWidget(this);
-
-    table->setColumnCount(4);
-    table->setHorizontalHeaderLabels({"Pojazd", "Klient", "Rejestracja", "Do końca"});
-    table->verticalHeader()->setVisible(false);
-    table->setEditTriggers(QAbstractItemView::NoEditTriggers);
-    table->setSelectionMode(QAbstractItemView::NoSelection);
-    table->horizontalHeader()->setSectionResizeMode(QHeaderView::Stretch);
-
-    header->addWidget(title);
-    header->addStretch();
-    header->addWidget(refreshButton);
-    layout->addLayout(header);
-    layout->addWidget(table);
-
-    const auto refresh = [service, table]() {
-        const DashboardData data = service->loadDashboardData();
-        table->setRowCount(data.rentals.size());
-
-        for (int row = 0; row < data.rentals.size(); ++row) {
-            const auto &rental = data.rentals[row];
-            table->setItem(row, 0, new QTableWidgetItem(rental.carName));
-            table->setItem(row, 1, new QTableWidgetItem(rental.clientName));
-            table->setItem(row, 2, new QTableWidgetItem(rental.plate));
-            table->setItem(row, 3, new QTableWidgetItem(QString("%1 dni").arg(rental.daysLeft)));
-        }
-    };
-
-    QObject::connect(refreshButton, &QPushButton::clicked, this, refresh);
-    QObject::connect(service, &DashboardService::dataChanged, this, refresh);
-    refresh();
-}
-
-FleetWidget::~FleetWidget() = default;
-
-} // namespace carent::ui
+ // namespace carent::ui
 
 void DashboardWindow::applyShadow(QWidget *widget) {
     auto *shadow = new QGraphicsDropShadowEffect(widget);

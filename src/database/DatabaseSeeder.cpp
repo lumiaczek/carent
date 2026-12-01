@@ -20,31 +20,31 @@ void DatabaseSeeder::seedIfEmpty() {
         0, "Ford", "Ecosport", "PO 6T44J",
         Vehicle::Category::Economy, 180.0, Vehicle::Status::Available,
         5, 5, true, Vehicle::Transmission::Manual, Vehicle::Fuel::Gas,
-        PassengerCar::BodyClass::SUV
+        PassengerCar::BodyClass::SUV, 167983
     );
     auto car2 = QSharedPointer<PassengerCar>::create(
         0, "Hyundai", "i30", "PO 5A333",
         Vehicle::Category::Economy, 140.0, Vehicle::Status::Available,
         5, 5, true, Vehicle::Transmission::Automatic, Vehicle::Fuel::Gas,
-        PassengerCar::BodyClass::Hatchback
+        PassengerCar::BodyClass::Hatchback, 155933
     );
     auto van1 = QSharedPointer<DeliveryVan>::create(
         0, "Iveco", "Daily", "PO 4K21A",
         Vehicle::Category::Economy, 320.0, Vehicle::Status::Available,
-        Vehicle::Transmission::Manual, Vehicle::Fuel::Diesel,
+        Vehicle::Transmission::Manual, Vehicle::Fuel::Diesel,314553 ,
         1200.0, 12.5, true, 2.65
     );
     auto car3 = QSharedPointer<PassengerCar>::create(
         0, "Toyota", "Corolla", "PO 9X112",
         Vehicle::Category::Economy, 160.0, Vehicle::Status::Available,
         5, 4, true, Vehicle::Transmission::Automatic, Vehicle::Fuel::Electric,
-        PassengerCar::BodyClass::Sedan
+        PassengerCar::BodyClass::Sedan, 309211
     );
     auto car4 = QSharedPointer<PassengerCar>::create(
         0, "Volkswagen", "Golf VI", "PY 66212",
         Vehicle::Category::Economy, 160.0, Vehicle::Status::Available,
         5, 4, true, Vehicle::Transmission::Manual, Vehicle::Fuel::Diesel,
-        PassengerCar::BodyClass::Hatchback
+        PassengerCar::BodyClass::Hatchback, 169010
     );
 
     db.addVehicle(car1);

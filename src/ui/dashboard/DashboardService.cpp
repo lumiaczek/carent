@@ -72,3 +72,45 @@ DashboardData DashboardService::loadDashboardData() const {
     return result;
 
 }
+QList<QSharedPointer<Vehicle>> DashboardService::getVehicles() const {
+    return DatabaseManager::instance().getAllVehicles();
+}
+
+QList<Customer> DashboardService::getCustomers() const {
+    return DatabaseManager::instance().getAllCustomers();
+}
+
+QList<Rental> DashboardService::getRentals() const {
+    return DatabaseManager::instance().getAllRentals();
+}
+
+bool DashboardService::addVehicle(QSharedPointer<Vehicle> vehicle) {
+    if (DatabaseManager::instance().addVehicle(vehicle)) {
+        emit dataChanged(); // Automatycznie odświeży Flotę I wykres kołowy na Dashboardzie!
+        return true;
+    }
+    return false;
+}
+
+bool DashboardService::addCustomer(Customer &customer) {
+    if (DatabaseManager::instance().addCustomer(customer)) {
+        emit dataChanged();
+        return true;
+    }
+    return false;
+}
+
+bool DashboardService::addRental(Rental &rental) {
+    if (DatabaseManager::instance().addRental(rental)) {
+        emit dataChanged(); // Odświeży status auta na "Wynajęte", tabelę na Dashboardzie i wykres!
+        return true;
+    }
+    return false;
+}
+bool DashboardService::deleteVehicle(QSharedPointer<Vehicle> vehicle){
+    if(DatabaseManager::instance().removeVehicle(vehicle->id())){
+        emit dataChanged();
+        return true;
+    }
+    return false;
+}

@@ -1,63 +1,154 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
  <class>FleetWidget</class>
- <widget class="QWidget" name="TrackWidget">
+ <widget class="QWidget" name="FleetWidget">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>900</width>
-    <height>600</height>
+    <width>980</width>
+    <height>620</height>
    </rect>
   </property>
   <layout class="QVBoxLayout" name="mainLayout">
    <property name="spacing">
-    <number>16</number>
+    <number>24</number>
    </property>
    <property name="leftMargin">
-    <number>0</number>
+    <number>32</number>
    </property>
    <property name="topMargin">
-    <number>0</number>
+    <number>24</number>
    </property>
    <property name="rightMargin">
-    <number>0</number>
+    <number>32</number>
    </property>
    <property name="bottomMargin">
-    <number>0</number>
+    <number>24</number>
    </property>
 
+   <!-- Identyczny Breadcrumb jak w DashboardWindow -->
    <item>
-    <layout class="QHBoxLayout" name="headerLayout">
-     <item>
-      <widget class="QLabel" name="lblTitle">
-       <property name="text">
-        <string>Flota</string>
-       </property>
-       <property name="cssClass" stdset="0">
-        <string>SectionTitle</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <spacer name="headerSpacer">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-      </spacer>
-     </item>
-     <item>
-      <widget class="QPushButton" name="btnRefresh">
-       <property name="text">
-        <string>Odśwież pozycje</string>
-       </property>
-      </widget>
-     </item>
-    </layout>
+    <widget class="QLabel" name="Breadcrumb">
+     <property name="text">
+      <string>&lt;span style=&quot;color: #8c98a4;&quot;&gt;Carent /&lt;/span&gt; &lt;b&gt;Flota&lt;/b&gt;</string>
+     </property>
+    </widget>
+   </item>
+
+   <!-- Karta z Twoją klasą cssClass="Card" -->
+   <item>
+    <widget class="QFrame" name="cardVehicles">
+     <property name="cssClass" stdset="0">
+      <string>Card</string>
+     </property>
+     <layout class="QVBoxLayout" name="cardLayout">
+      <property name="spacing">
+       <number>16</number>
+      </property>
+      <property name="leftMargin">
+       <number>20</number>
+      </property>
+      <property name="topMargin">
+       <number>20</number>
+      </property>
+      <property name="rightMargin">
+       <number>20</number>
+      </property>
+      <property name="bottomMargin">
+       <number>20</number>
+      </property>
+
+      <!-- Pasek nagłówka karty -->
+      <item>
+       <layout class="QHBoxLayout" name="cardHeaderLayout">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="lblCardTitle">
+          <property name="text">
+           <string>Pojazdy</string>
+          </property>
+          <property name="cssClass" stdset="0">
+           <string>SectionTitle</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="cardHeaderSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnAdd">
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="text">
+           <string>Dodaj</string>
+          </property>
+          <property name="cssClass" stdset="0">
+           <string>BtnGreen</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnRent">
+          <property name="cursor">
+           <cursorShape>PointingHandCursor</cursorShape>
+          </property>
+          <property name="text">
+           <string>Wynajmij</string>
+          </property>
+          <property name="icon">
+           <iconset resource="../../resources/resources.qrc">
+            <normaloff>:/icons/key-square.svg</normaloff>:/icons/key-square.svg</iconset>
+          </property>
+          <property name="iconSize">
+           <size>
+            <width>16</width>
+            <height>16</height>
+           </size>
+          </property>
+          <property name="cssClass" stdset="0">
+           <string>BtnBlue</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+
+      <!-- Tabela 8-kolumnowa -->
+      <item>
+       <widget class="QTableWidget" name="tableFleet">
+        <column><property name="text"><string>Pojazd</string></property></column>
+        <column><property name="text"><string>Rejestracja</string></property></column>
+        <column><property name="text"><string>Kategoria</string></property></column>
+        <column><property name="text"><string>Rocznik</string></property></column>
+        <column><property name="text"><string>Przebieg</string></property></column>
+        <column><property name="text"><string>Cena / dzień</string></property></column>
+        <column><property name="text"><string>Status</string></property></column>
+        <column><property name="text"><string>Opcje</string></property></column>
+       </widget>
+      </item>
+
+     </layout>
+    </widget>
    </item>
 
   </layout>
  </widget>
- <resources/>
+ <resources>
+  <include location="../../resources/resources.qrc"/>
+ </resources>
  <connections/>
 </ui>

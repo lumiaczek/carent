@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AddVehicleDialog</class>
+ <widget class="QDialog" name="AddVehicleDialog">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>460</width><height>540</height></rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dodaj pojazd - Carent</string>
+  </property>
+  <property name="modal">
+   <bool>true</bool>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing"><number>16</number></property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>24</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>24</number></property>
+
+   <item>
+    <widget class="QLabel" name="lblDialogTitle">
+     <property name="text"><string>Nowy pojazd</string></property>
+     <property name="cssClass" stdset="0"><string>SectionTitle</string></property>
+    </widget>
+   </item>
+
+   <item>
+    <layout class="QFormLayout" name="commonForm">
+     <property name="verticalSpacing"><number>10</number></property>
+     <property name="horizontalSpacing"><number>16</number></property>
+
+     <item row="0" column="0"><widget class="QLabel" name="lblType"><property name="text"><string>Typ pojazdu</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="0" column="1"><widget class="QComboBox" name="comboVehicleType"/></item>
+
+     <item row="1" column="0"><widget class="QLabel" name="lblBrand"><property name="text"><string>Marka</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="1" column="1"><widget class="QLineEdit" name="editBrand"/></item>
+
+     <item row="2" column="0"><widget class="QLabel" name="lblModel"><property name="text"><string>Model</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="2" column="1"><widget class="QLineEdit" name="editModel"/></item>
+
+     <item row="3" column="0"><widget class="QLabel" name="lblPlate"><property name="text"><string>Rejestracja</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="3" column="1"><widget class="QLineEdit" name="editPlate"/></item>
+
+     <item row="4" column="0"><widget class="QLabel" name="lblCategory"><property name="text"><string>Kategoria</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="4" column="1"><widget class="QComboBox" name="comboCategory"/></item>
+
+     <item row="5" column="0"><widget class="QLabel" name="lblMileage"><property name="text"><string>Przebieg (km)</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="5" column="1"><widget class="QSpinBox" name="spinMileage"><property name="maximum"><number>2000000</number></property></widget></item>
+
+     <item row="6" column="0"><widget class="QLabel" name="lblRate"><property name="text"><string>Cena / dzień (zł)</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="6" column="1"><widget class="QDoubleSpinBox" name="spinDailyRate"><property name="maximum"><double>10000.00</double></property><property name="value"><double>150.00</double></property></widget></item>
+
+     <item row="7" column="0"><widget class="QLabel" name="lblFuel"><property name="text"><string>Paliwo</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="7" column="1"><widget class="QComboBox" name="comboFuel"/></item>
+
+     <item row="8" column="0"><widget class="QLabel" name="lblTrans"><property name="text"><string>Skrzynia biegów</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="8" column="1"><widget class="QComboBox" name="comboTransmission"/></item>
+    </layout>
+   </item>
+
+   <item>
+    <widget class="QStackedWidget" name="stackedSpecs">
+     <property name="currentIndex"><number>0</number></property>
+
+     <widget class="QWidget" name="pageCar">
+      <layout class="QFormLayout" name="carForm">
+       <property name="verticalSpacing"><number>10</number></property>
+       <property name="horizontalSpacing"><number>16</number></property>
+       <property name="leftMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+
+       <item row="0" column="0"><widget class="QLabel" name="lblBodyClass"><property name="text"><string>Nadwozie</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+       <item row="0" column="1"><widget class="QComboBox" name="comboBodyClass"/></item>
+
+       <item row="1" column="0"><widget class="QLabel" name="lblSeats"><property name="text"><string>Liczba miejsc</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+       <item row="1" column="1"><widget class="QSpinBox" name="spinSeats"><property name="minimum"><number>1</number></property><property name="maximum"><number>9</number></property><property name="value"><number>5</number></property></widget></item>
+
+       <item row="2" column="0"><widget class="QLabel" name="lblDoors"><property name="text"><string>Liczba drzwi</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+       <item row="2" column="1"><widget class="QSpinBox" name="spinDoors"><property name="minimum"><number>2</number></property><property name="maximum"><number>6</number></property><property name="value"><number>5</number></property></widget></item>
+
+       <item row="3" column="1"><widget class="QCheckBox" name="chkIsofix"><property name="text"><string>Mocowanie ISOFIX</string></property><property name="checked"><bool>true</bool></property></widget></item>
+      </layout>
+     </widget>
+
+     <widget class="QWidget" name="pageVan">
+      <layout class="QFormLayout" name="vanForm">
+       <property name="verticalSpacing"><number>10</number></property>
+       <property name="horizontalSpacing"><number>16</number></property>
+       <property name="leftMargin"><number>0</number></property>
+       <property name="rightMargin"><number>0</number></property>
+
+       <item row="0" column="0"><widget class="QLabel" name="lblCap"><property name="text"><string>Ładowność (kg)</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+       <item row="0" column="1"><widget class="QDoubleSpinBox" name="spinCapacity"><property name="maximum"><double>10000.0</double></property><property name="value"><double>1200.0</double></property></widget></item>
+
+       <item row="1" column="0"><widget class="QLabel" name="lblVol"><property name="text"><string>Pojemność (m³)</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+       <item row="1" column="1"><widget class="QDoubleSpinBox" name="spinVolume"><property name="maximum"><double>100.0</double></property><property name="value"><double>11.5</double></property></widget></item>
+
+       <item row="2" column="0"><widget class="QLabel" name="lblHeight"><property name="text"><string>Wysokość (m)</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+       <item row="2" column="1"><widget class="QDoubleSpinBox" name="spinHeight"><property name="maximum"><double>5.0</double></property><property name="value"><double>2.4</double></property></widget></item>
+
+       <item row="3" column="1"><widget class="QCheckBox" name="chkTailLift"><property name="text"><string>Winda załadowcza</string></property></widget></item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+
+   <item>
+    <layout class="QHBoxLayout" name="buttonsLayout">
+     <property name="spacing"><number>10</number></property>
+     <item><spacer name="btnSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+     <item>
+      <widget class="QPushButton" name="btnCancel">
+       <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+       <property name="text"><string>Anuluj</string></property>
+       <property name="cssClass" stdset="0"><string>BtnSecondary</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="btnSave">
+       <property name="cursor"><cursorShape>PointingHandCursor</cursorShape></property>
+       <property name="text"><string>Zapisz pojazd</string></property>
+       <property name="cssClass" stdset="0"><string>BtnGreen</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -13,7 +13,7 @@ class DatabaseManager{
         void close();
         bool initSchema();
         bool addVehicle(QSharedPointer<Vehicle> v);
-        bool removeVehicle(const QString& plate);
+        bool removeVehicle(int id);
         QList<QSharedPointer<Vehicle>> getAllVehicles();
         bool addCustomer(Customer& customer);
         QList<Customer> getAllCustomers(); 

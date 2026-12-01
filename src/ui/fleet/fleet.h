@@ -1,9 +1,10 @@
 #pragma once
 
 #include <QWidget>
+#include <QList>
+#include <QSharedPointer>
 #include "DashboardService.h"
-
-class QWebEngineView;
+#include "../core/vehicles/Vehicle.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -17,11 +18,18 @@ class FleetWidget : public QWidget {
     Q_OBJECT
 
 public:
-    explicit FleetWidget(DashboardService *service ,QWidget *parent = nullptr);
+    explicit FleetWidget(DashboardService *service, QWidget *parent = nullptr);
     ~FleetWidget() override;
 
 private:
-   Ui::FleetWidget *ui;
+    void reloadFromDb();
+    void renderTable();
+    QWidget *createStatusPill(Vehicle::Status status);
+    QWidget *createActionButtons(const QSharedPointer<Vehicle> &vehicle);
+
+    Ui::FleetWidget *ui;
+    DashboardService *m_service;
+    QList<QSharedPointer<Vehicle>> m_vehicles;
 };
 
 } // namespace carent::ui

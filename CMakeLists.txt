@@ -38,6 +38,9 @@ qt_add_executable(SymulatorWypozyczalni
     src/ui/dashboard/DashboardService.cpp
     src/database/DatabaseSeeder.cpp
     src/database/DatabaseSeeder.h
+    src/ui/fleet/addVehicleDialog.h
+    src/ui/fleet/addVehicleDialog.ui
+    src/ui/fleet/addVehicleDialog.cpp
 )
 
 target_include_directories(SymulatorWypozyczalni PRIVATE src/core src/services src/ui src/database)

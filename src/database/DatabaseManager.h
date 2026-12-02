@@ -4,6 +4,7 @@
 #include "../core/vehicles/Vehicle.h"
 #include "../core/Customer.h"
 #include "../core/Rental.h"
+#include "../core/Notification.h"
 
 class DatabaseManager{
     public:
@@ -19,6 +20,7 @@ class DatabaseManager{
         QList<Customer> getAllCustomers(); 
         bool addRental(Rental& rental);
         QList<Rental> getAllRentals();
+        QList<Notification> getAllNotifications();
 
     private:
         DatabaseManager() = default;

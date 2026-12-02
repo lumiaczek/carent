@@ -5,6 +5,7 @@
 #include "../core/vehicles/PassengerCar.h"
 #include "../core/vehicles/DeliveryVan.h"
 #include "../core/Rental.h"
+#include "../core/Notification.h"
 #include <QFileInfo>
 
 DatabaseManager& DatabaseManager::instance(){
@@ -313,6 +314,36 @@ QList<Rental> DatabaseManager::getAllRentals(){
 
     return rentals;
 }
+QList<Notification> DatabaseManager::getAllNotifications(){
+    QSqlQuery query(db);
+
+    QList<Notification> notifications;
+
+    QString notificationsStr = R"(
+        SELECT * FROM notifications;
+    )";
+
+    if(!query.exec(notificationsStr)){
+        qWarning() << "Cannot fetch rentals from database";
+        return notifications;
+    }
+
+    while(query.next()){
+        int id = query.value("id").toInt();
+        Notification::NotificationType type = static_cast<Notification::NotificationType>(query.value("type").toInt());
+        QString title = query.value("title").toString();
+        QString message = query.value("message").toString();
+        int entity_id = query.value("entity_id").toInt();
+        Notification::Entity entity_type = static_cast<Notification::Entity>(query.value("entity_type").toInt());
+        bool is_read = static_cast<bool>(query.value("is_read").toInt());
+        QDateTime created_at = QDateTime::fromString(query.value("created_at").toString(), Qt::ISODate);
+
+        Notification n(id, type, title, message, entity_id, entity_type, is_read, created_at);    
+        notifications.append(n);
+    }
+
+    return notifications;
+}
 
 
 bool DatabaseManager::initSchema(){
@@ -377,6 +408,18 @@ bool DatabaseManager::initSchema(){
             FOREIGN KEY(customer_id) REFERENCES customers(id) ON DELETE RESTRICT,
             FOREIGN KEY(vehicle_id) REFERENCES vehicles(id) ON DELETE RESTRICT
         )
+    )";
+    QString createNotifications = R"(
+        CREATE TABLE IF NOT EXISTS notifications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            type INTEGER NOT NULL,
+            title TEXT NOT NULL,
+            message TEXT NOT NULL,
+            entity_id INTEGER NOT NULL,
+            entity_type INTEGER NOT NULL,
+            is_read INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL
+        );
     )";
 
     if(!q.exec(createVehicles) || !q.exec(createCustomers) || !q.exec(createPassengerCars) || !q.exec(createDeliveryVans) || !q.exec(createRentals)){

@@ -20,7 +20,7 @@
 
    <item>
     <widget class="QLabel" name="lblDialogTitle">
-     <property name="text"><string>Tworzenei wynajmu</string></property>
+     <property name="text"><string>Tworzenie wynajmu</string></property>
      <property name="cssClass" stdset="0"><string>SectionTitle</string></property>
     </widget>
    </item>
@@ -37,6 +37,39 @@
      <item row="1" column="1"><widget class="QComboBox" name="comboDriver"/></item>
     </layout>
    </item>
+   
+
+   <item row="2" column="0">
+ <widget class="QLabel" name="lblStart">
+  <property name="text"><string>Data rozpoczęcia</string></property>
+  <property name="cssClass" stdset="0"><string>CardTitle</string></property>
+ </widget>
+</item>
+<item row="2" column="1">
+ <widget class="QDateTimeEdit" name="dateStart">
+  <property name="calendarPopup"><bool>true</bool></property>
+  <property name="displayFormat"><string>dd.MM.yyyy HH:mm</string></property>
+ </widget>
+</item>
+
+<item row="3" column="0">
+ <widget class="QLabel" name="lblEnd">
+  <property name="text"><string>Data zwrotu</string></property>
+  <property name="cssClass" stdset="0"><string>CardTitle</string></property>
+ </widget>
+</item>
+<item row="3" column="1">
+ <widget class="QDateTimeEdit" name="dateEnd">
+  <property name="calendarPopup"><bool>true</bool></property>
+  <property name="displayFormat"><string>dd.MM.yyyy HH:mm</string></property>
+ </widget>
+</item>
+<item row="4" column="0">
+ <widget class="QLabel" name="lblTotalCost">
+  <property name="text"><string></string></property>
+  <property name="cssClass" stdset="0"><string>CardTitle</string></property>
+ </widget>
+</item>
 
    <item>
     <layout class="QHBoxLayout" name="buttonsLayout">
@@ -58,6 +91,7 @@
      </item>
     </layout>
    </item>
+   
 
   </layout>
  </widget>

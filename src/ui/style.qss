@@ -197,3 +197,21 @@ QCheckBox {
     color: #495057;
     spacing: 8px;
 }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateTimeEdit {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 13px;
+    color: #212529;
+}
+
+QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateTimeEdit:focus {
+    border: 1px solid #4a7c9b;
+    background-color: #ffffff;
+}
+
+QDateTimeEdit::drop-down {
+    border: none;
+    padding-right: 8px;
+}

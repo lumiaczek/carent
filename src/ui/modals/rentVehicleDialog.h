@@ -19,12 +19,19 @@ public:
     ~RentVehicleDialog() override;
 
     QSharedPointer<Vehicle> rentVehicle() const;
+    Rental createRental() const;
+    
 
 private slots:
-    void onRentClicked();
+    void onSaveClicked();
 
 private:
     Ui::RentVehicleDialog *ui;
+
+    void recalculateTotalCost();
+    DashboardService *m_service = nullptr;
+    double m_calculatedTotal = 0.0;
+    
 };
 
 } // namespace carent::ui

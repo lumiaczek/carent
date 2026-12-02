@@ -55,9 +55,13 @@ FleetWidget::FleetWidget(DashboardService *service, QWidget *parent)
     connect(ui->btnRent, &QPushButton::clicked, this, [this]() {
         RentVehicleDialog rentDialog(m_service, this);
 
-        if(rentDialog.exec() == QDialog::Accepted){
+            if(rentDialog.exec() == QDialog::Accepted){
+                auto newRental = rentDialog.createRental();
 
-        }
+                if(!m_service->addRental(newRental)){
+                    QMessageBox::critical(this, "Błąd zapisu", "Nie udało się zapisać danych o wynajmie w bazie danych");
+                }
+            }
     });
 
     connect(ui->btnAdd, &QPushButton::clicked, this, [this](){

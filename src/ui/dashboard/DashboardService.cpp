@@ -102,7 +102,7 @@ bool DashboardService::addCustomer(Customer &customer) {
 
 bool DashboardService::addRental(Rental &rental) {
     if (DatabaseManager::instance().addRental(rental)) {
-        emit dataChanged(); // Odświeży status auta na "Wynajęte", tabelę na Dashboardzie i wykres!
+        emit dataChanged();
         return true;
     }
     return false;

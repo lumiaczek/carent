@@ -11,6 +11,8 @@
 #include <QStyle>
 #include <QTableWidget>
 #include <QVBoxLayout>
+#include "../modals/rentVehicleDialog.h"
+#include <QMessageBox>
 
 using namespace carent::ui;
 
@@ -105,6 +107,17 @@ void DashboardWindow::setupNavigation() {
     connect(ui->btnFleet, &QPushButton::clicked, this, [this, setActiveNav]() {
         stack->setCurrentWidget(fleetPage);
         setActiveNav(ui->btnFleet, "Flota");
+    });
+    connect(ui->ActionBtnBlue, &QPushButton::clicked, this, [this](){
+        RentVehicleDialog rentDialog(service, this);
+
+        if(rentDialog.exec() == QDialog::Accepted){
+            auto newRental = rentDialog.createRental();
+
+            if(!service->addRental(newRental)){
+                QMessageBox::critical(this, "Błąd zapisu", "Nie udało się zapisać danych o wynajmie w bazie danych");
+            }
+        }
     });
 }
 

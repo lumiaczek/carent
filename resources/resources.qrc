@@ -1,32 +1,33 @@
-<!DOCTYPE RCC>
 <RCC version="1.0">
-  <qresource prefix="/icons">
-    <file alias="car-logo.svg">icons/car-logo.svg</file>
-    <file alias="dashboard.svg">icons/dashboard.svg</file>
-    <file alias="bell.svg">icons/bell.svg</file>
-    <file alias="car-front.svg">icons/car-front.svg</file>
-    <file alias="user.svg">icons/user.svg</file>
-    <file alias="chart.svg">icons/chart.svg</file>
-    <file alias="map-pin.svg">icons/map-pin.svg</file>
-    <file alias="wrench.svg">icons/wrench.svg</file>
-    <file alias="settings.svg">icons/settings.svg</file>
-    <file alias="trend-up.svg">icons/trend-up.svg</file>
-    <file alias="fuel.svg">icons/fuel.svg</file>
-    <file alias="dot-blue.svg">icons/dot-blue.svg</file>
-    <file alias="dot-green.svg">icons/dot-green.svg</file>
-    <file alias="dot-orange.svg">icons/dot-orange.svg</file>
-    <file alias="key-square.svg">icons/key-square.svg</file>
-    <file alias="warning.svg">icons/warning.svg</file>
-    <file alias="user-add.svg">icons/user-add.svg</file>
-  </qresource>
-
-<qresource prefix="/fonts">
-    <file alias="Inter.ttf">fonts/Inter.ttf</file>
-    <file alias="Poppins/Poppins-Regular.ttf">fonts/Poppins/Poppins-Regular.ttf</file>
-    <file alias="Poppins/Poppins-Medium.ttf">fonts/Poppins/Poppins-Medium.ttf</file>
-    <file alias="Poppins/Poppins-SemiBold.ttf">fonts/Poppins/Poppins-SemiBold.ttf</file>
-    <file alias="Poppins/Poppins-Bold.ttf">fonts/Poppins/Poppins-Bold.ttf</file>
-    <file alias="Poppins/Poppins-Italic.ttf">fonts/Poppins/Poppins-Italic.ttf</file>
-    <file alias="Poppins/Poppins-BoldItalic.ttf">fonts/Poppins/Poppins-BoldItalic.ttf</file>
-  </qresource>
+    <qresource prefix="/icons">
+        <file alias="car-logo.svg">icons/car-logo.svg</file>
+        <file alias="dashboard.svg">icons/dashboard.svg</file>
+        <file alias="bell.svg">icons/bell.svg</file>
+        <file alias="car-front.svg">icons/car-front.svg</file>
+        <file alias="user.svg">icons/user.svg</file>
+        <file alias="chart.svg">icons/chart.svg</file>
+        <file alias="map-pin.svg">icons/map-pin.svg</file>
+        <file alias="wrench.svg">icons/wrench.svg</file>
+        <file alias="settings.svg">icons/settings.svg</file>
+        <file alias="trend-up.svg">icons/trend-up.svg</file>
+        <file alias="fuel.svg">icons/fuel.svg</file>
+        <file alias="dot-blue.svg">icons/dot-blue.svg</file>
+        <file alias="dot-green.svg">icons/dot-green.svg</file>
+        <file alias="dot-orange.svg">icons/dot-orange.svg</file>
+        <file alias="key-square.svg">icons/key-square.svg</file>
+        <file alias="warning.svg">icons/warning.svg</file>
+        <file alias="user-add.svg">icons/user-add.svg</file>
+        <file alias="trash.svg">icons/trash.svg</file>
+        <file alias="square-pen.svg">icons/square-pen.svg</file>
+        <file alias="circle-plus.svg">icons/circle-plus.svg</file>
+    </qresource>
+    <qresource prefix="/fonts">
+        <file alias="Inter.ttf">fonts/Inter.ttf</file>
+        <file alias="Poppins/Poppins-Regular.ttf">fonts/Poppins/Poppins-Regular.ttf</file>
+        <file alias="Poppins/Poppins-Medium.ttf">fonts/Poppins/Poppins-Medium.ttf</file>
+        <file alias="Poppins/Poppins-SemiBold.ttf">fonts/Poppins/Poppins-SemiBold.ttf</file>
+        <file alias="Poppins/Poppins-Bold.ttf">fonts/Poppins/Poppins-Bold.ttf</file>
+        <file alias="Poppins/Poppins-Italic.ttf">fonts/Poppins/Poppins-Italic.ttf</file>
+        <file alias="Poppins/Poppins-BoldItalic.ttf">fonts/Poppins/Poppins-BoldItalic.ttf</file>
+    </qresource>
 </RCC>

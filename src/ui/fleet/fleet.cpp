@@ -2,6 +2,7 @@
 #include "ui_fleet.h"
 #include "../core/vehicles/PassengerCar.h"
 #include "../core/vehicles/DeliveryVan.h"
+#include "svg_helper.h"
 
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -19,7 +20,12 @@ FleetWidget::FleetWidget(DashboardService *service, QWidget *parent)
     : QWidget(parent), ui(new Ui::FleetWidget), m_service(service) {
     ui->setupUi(this);
 
-    // Zachowanie i proporcje kolumn tabeli
+    ui->btnRent->setIcon(colorizeSvgIcon(":/icons/key-square.svg", Qt::white, {16, 16}));
+    ui->btnRent->setIconSize({16, 16});
+
+    ui->btnAdd->setIcon(colorizeSvgIcon(":/icons/circle-plus.svg", Qt::white, {16, 16}));
+    ui->btnRent->setIconSize({16, 16});
+
     auto *table = ui->tableFleet;
     table->verticalHeader()->setVisible(false);
     table->setShowGrid(false);
@@ -152,9 +158,11 @@ QWidget *FleetWidget::createStatusPill(Vehicle::Status status) {
     }
 
     auto *pill = new QLabel(text, container);
-    pill->setStyleSheet(QString("background-color: %1; color: %2; border-radius: 6px; "
-                                "padding: 4px 12px; font-weight: 600; font-size: 12px;")
-                            .arg(bg, fg));
+    pill->setFixedWidth(92);
+pill->setAlignment(Qt::AlignCenter);
+pill->setStyleSheet(QString("background-color: %1; color: %2; border-radius: 6px; "
+                            "padding: 4px 0px; font-weight: 600; font-size: 12px;")
+                        .arg(bg, fg));
     layout->addWidget(pill);
     return container;
 }
@@ -166,19 +174,27 @@ QWidget *FleetWidget::createActionButtons(const QSharedPointer<Vehicle> &vehicle
     layout->setSpacing(6);
     layout->setAlignment(Qt::AlignCenter);
 
-    auto *btnEdit = new QPushButton("✎", container);
-    btnEdit->setFixedSize(26, 26);
+    auto *btnEdit = new QPushButton(container);
+    btnEdit->setFixedSize(28, 28);
     btnEdit->setCursor(Qt::PointingHandCursor);
-    btnEdit->setStyleSheet("QPushButton { background-color: #e0f2fe; color: #0284c7; "
-                           "border: none; border-radius: 5px; font-size: 13px; font-weight: bold; }"
-                           "QPushButton:hover { background-color: #bae6fd; }");
+    btnEdit->setIcon(colorizeSvgIcon(":/icons/square-pen.svg", QColor("#0284c7"), {15, 15}));
+    btnEdit->setIconSize(QSize(15, 15));
+    btnEdit->setToolTip("Edytuj pojazd");
+    btnEdit->setStyleSheet(
+        "QPushButton { background-color: #e0f2fe; border: none; border-radius: 6px; padding: 0px; }"
+        "QPushButton:hover { background-color: #bae6fd; }"
+    );
 
-    auto *btnDelete = new QPushButton("🗑", container);
-    btnDelete->setFixedSize(26, 26);
+    auto *btnDelete = new QPushButton(container);
+    btnDelete->setFixedSize(28, 28);
     btnDelete->setCursor(Qt::PointingHandCursor);
-    btnDelete->setStyleSheet("QPushButton { background-color: #ffe4e6; color: #e11d48; "
-                             "border: none; border-radius: 5px; font-size: 13px; }"
-                             "QPushButton:hover { background-color: #fecdd3; }");
+    btnDelete->setIcon(colorizeSvgIcon(":/icons/trash.svg", QColor("#e11d48"), {15, 15}));
+    btnDelete->setIconSize(QSize(15, 15));
+    btnDelete->setToolTip("Usuń pojazd");
+    btnDelete->setStyleSheet(
+        "QPushButton { background-color: #ffe4e6; border: none; border-radius: 6px; padding: 0px; }"
+        "QPushButton:hover { background-color: #fecdd3; }"
+    );
 
     connect(btnEdit, &QPushButton::clicked, this, [this, vehicle]() {
         // Otwarcie modala edycji dla 'vehicle'

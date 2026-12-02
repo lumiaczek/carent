@@ -125,21 +125,7 @@ QTableWidget::item {
     border-bottom: 1px solid #f1f3f5;
     padding-left: 8px;
 }
-Q/* Ujednolicone przyciski dla całej aplikacji i modali */
-QPushButton[cssClass="BtnBlue"], #ActionBtnBlue, #btnRefresh {
-    background-color: #4a7c9b;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 8px 18px;
-    font-weight: 600;
-    font-size: 13px;
-}
-
-QPushButton[cssClass="BtnBlue"]:hover, #ActionBtnBlue:hover, #btnRefresh:hover {
-    background-color: #3b6680;
-}
-
+/* Ujednolicone przyciski dla całej aplikacji i modali */
 QPushButton[cssClass="BtnGreen"], #ActionBtnGreen {
     background-color: #2e9f63;
     color: white;
@@ -152,6 +138,20 @@ QPushButton[cssClass="BtnGreen"], #ActionBtnGreen {
 
 QPushButton[cssClass="BtnGreen"]:hover, #ActionBtnGreen:hover {
     background-color: #258552;
+}
+
+QPushButton[cssClass="BtnBlue"], #ActionBtnBlue, #btnRefresh {
+    background-color: #4a7c9b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+QPushButton[cssClass="BtnBlue"]:hover, #ActionBtnBlue:hover, #btnRefresh:hover {
+    background-color: #3b6680;
 }
 
 QPushButton[cssClass="BtnSecondary"] {

@@ -41,6 +41,9 @@ qt_add_executable(SymulatorWypozyczalni
     src/ui/fleet/addVehicleDialog.h
     src/ui/fleet/addVehicleDialog.ui
     src/ui/fleet/addVehicleDialog.cpp
+    src/ui/modals/rentVehicleDialog.cpp
+    src/ui/modals/rentVehicleDialog.h
+    src/ui/modals/rentVehicleDialog.ui
 )
 
 target_include_directories(SymulatorWypozyczalni PRIVATE src/core src/services src/ui src/database)

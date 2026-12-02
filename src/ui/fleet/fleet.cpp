@@ -3,6 +3,7 @@
 #include "../core/vehicles/PassengerCar.h"
 #include "../core/vehicles/DeliveryVan.h"
 #include "svg_helper.h"
+#include "../modals/rentVehicleDialog.h"
 
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -52,7 +53,11 @@ FleetWidget::FleetWidget(DashboardService *service, QWidget *parent)
 
 
     connect(ui->btnRent, &QPushButton::clicked, this, [this]() {
-        // Otwarcie modala wynajmu (np. dla zaznaczonego wiersza z tableFleet)
+        RentVehicleDialog rentDialog(m_service, this);
+
+        if(rentDialog.exec() == QDialog::Accepted){
+
+        }
     });
 
     connect(ui->btnAdd, &QPushButton::clicked, this, [this](){

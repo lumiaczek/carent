@@ -57,11 +57,13 @@ void DatabaseSeeder::seedIfEmpty() {
     Customer c2(0, "Tomasz", "Kolak", QDate(1985, 11, 2), "", Customer::CustomerStatus::CannotRent); // brak prawa jazdy do testu badge'a
     Customer c3(0, "Anna", "Nowak", QDate(1994, 3, 22), "XYZ98765", Customer::CustomerStatus::CanRent);
     Customer c4(0, "Robert", "Lewandowski", QDate(1994, 3, 22), "XYZ98765", Customer::CustomerStatus::CanRent);
+    Customer c5(0, "Joanna", "Wiśniewska", QDate(2001, 3, 22), "XYZ98765", Customer::CustomerStatus::CanRent);
 
     db.addCustomer(c1);
     db.addCustomer(c2);
     db.addCustomer(c3);
     db.addCustomer(c4);
+    db.addCustomer(c5);
 
     const QDate today = QDate::currentDate();
 
@@ -73,3 +75,4 @@ void DatabaseSeeder::seedIfEmpty() {
     db.addRental(r2);
     db.addRental(r3);
 }
+// /root/.local/share/Carent/test.db

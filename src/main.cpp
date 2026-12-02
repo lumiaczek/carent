@@ -128,7 +128,9 @@ int main(int argc, char *argv[]) {
 
     DashboardWindow window(&dashboardService);
     window.show();
-    db_manager.close();
+    
+    int exitCode = app.exec(); 
+    db_manager.close();        
 
-    return app.exec();
+    return exitCode;
 }

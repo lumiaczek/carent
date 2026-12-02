@@ -17,20 +17,26 @@ DatabaseManager::~DatabaseManager(){
 }
 
 bool DatabaseManager::conn_open(const QString& dbPath){
-    db = QSqlDatabase::addDatabase("QSQLITE");
+    qDebug() << "[DB] conn_open wywołane dla:" << dbPath;
+    if (db.isOpen()) {
+        return true;
+    }
+
+    if (QSqlDatabase::contains("qt_sql_default_connection")) {
+        db = QSqlDatabase::database("qt_sql_default_connection");
+    } else {
+        db = QSqlDatabase::addDatabase("QSQLITE");
+    }
+
     db.setDatabaseName(dbPath);
-    
-
-    if(!db.open()){
+    if (!db.open()) {
         qCritical() << "Error while opening database" << db.lastError().text();
-
         return false;
     }
-    qDebug() << "Pełna ścieżka do bazy:" << QFileInfo(dbPath).absoluteFilePath();
-    QSqlQuery query;
 
-    if(!query.exec("PRAGMA foreign_keys = ON;")){
-        qWarning() << "Cannot enable PRAGMA foreign_keys: " << db.lastError().text();
+    QSqlQuery query(db);
+    if (!query.exec("PRAGMA foreign_keys = ON;")) {
+        qWarning() << "Cannot enable PRAGMA foreign_keys:" << db.lastError().text();
     }
     return true;
 
@@ -41,8 +47,9 @@ void DatabaseManager::close(){
     }
 }
 QList<QSharedPointer<Vehicle>> DatabaseManager::getAllVehicles(){
+    qDebug() << "[DB] getAllVehicles -> isOpen:" << db.isOpen();
     QList<QSharedPointer<Vehicle>> vehicles;
-    QSqlQuery query;
+    QSqlQuery query(db);
 
     QString sql = R"(
         SELECT v.id, v.type, v.brand, v.model, v.plate, v.category, v.daily_rate, v.status, v.transmission, v.fuel, v.mileage, v.year, p.seats, p.trunk_capacity, p.body_class, p.doors, p.has_isofix, c.cargo_volume, c.capacity, c.has_tail_lift, c.height FROM vehicles v LEFT JOIN passenger_cars p ON v.id = p.vehicle_id LEFT JOIN delivery_vans c ON v.id = c.vehicle_id
@@ -101,7 +108,7 @@ bool DatabaseManager::addVehicle(QSharedPointer<Vehicle> v){
     QSqlDatabase db = QSqlDatabase::database();
     db.transaction();
 
-    QSqlQuery query;
+    QSqlQuery query(db);
     query.prepare("INSERT INTO vehicles(type, brand, model, plate, category, daily_rate, status, transmission, fuel, mileage, year)" "VALUES (:type, :brand, :model, :plate, :category, :dailyRate, :status, :transmission, :fuel, :mileage, :year)");
     
     QString typeStr = (v->type() == Vehicle::Type::PassengerCar) ? "PassengerCar" : (v->type() == Vehicle::Type::DeliveryVan ? "DeliveryVan" : "Scooter");
@@ -131,7 +138,7 @@ bool DatabaseManager::addVehicle(QSharedPointer<Vehicle> v){
     if(v->type() == Vehicle::Type::PassengerCar){
         auto car = qSharedPointerCast<PassengerCar>(v);
 
-        QSqlQuery carQuery;
+        QSqlQuery carQuery(db);
         carQuery.prepare("INSERT INTO passenger_cars (vehicle_id, seats, trunk_capacity, body_class, doors, has_isofix) VALUES (:vid, :seats, :trunk_capacity, :body_class, :doors, :has_isofix)");
         carQuery.bindValue(":vid", newVehicleId);
         carQuery.bindValue(":seats", car->seats());
@@ -149,7 +156,7 @@ bool DatabaseManager::addVehicle(QSharedPointer<Vehicle> v){
     else if(v->type() == Vehicle::Type::DeliveryVan){
         auto van = qSharedPointerCast<DeliveryVan>(v);
         
-        QSqlQuery vanQuery;
+        QSqlQuery vanQuery(db);
         vanQuery.prepare("INSERT INTO delivery_vans (vehicle_id, cargo_volume, capacity, has_tail_lift, height) VALUES (:vid, :cargo_volume, :capacity, :has_tail_lift, :height)");
         vanQuery.bindValue(":vid", newVehicleId);
         vanQuery.bindValue(":cargo_volume", van->cargoVolume());
@@ -169,13 +176,13 @@ bool DatabaseManager::addVehicle(QSharedPointer<Vehicle> v){
 }
 bool DatabaseManager::removeVehicle(int id){
     QSqlDatabase db = QSqlDatabase::database();
-    QSqlQuery query;
+    QSqlQuery query(db);
     query.prepare("DELETE FROM vehicles WHERE id = :id");
     query.bindValue(":id", id);
     return query.exec();
 }
 bool DatabaseManager::addCustomer(Customer& customer){
-    QSqlQuery query;
+    QSqlQuery query(db);
 
     query.prepare("INSERT INTO customers(name, surname, birthdate, licence, status) VALUES (:name, :surname, :birthdate, :licence, :status)");
     query.bindValue(":name", customer.name());
@@ -195,7 +202,7 @@ bool DatabaseManager::addCustomer(Customer& customer){
 
 QList<Customer> DatabaseManager::getAllCustomers(){
     QList<Customer> customers;
-    QSqlQuery query;
+    QSqlQuery query(db);
 
     QString selectStr = R"(
         SELECT id, name, surname, birthdate, licence, status FROM customers;
@@ -226,7 +233,7 @@ QList<Customer> DatabaseManager::getAllCustomers(){
 bool DatabaseManager::addRental(Rental& rental){
     db.transaction();
 
-    QSqlQuery vehicleQueryUpdate;
+    QSqlQuery vehicleQueryUpdate(db);
 
     vehicleQueryUpdate.prepare("UPDATE vehicles SET status = :status WHERE id = :id AND status = :status_available");
     vehicleQueryUpdate.bindValue(":status", static_cast<int>(Vehicle::Status::Rented));
@@ -239,7 +246,20 @@ bool DatabaseManager::addRental(Rental& rental){
         return false;
     }
 
-    QSqlQuery query;
+    QSqlQuery customerQueryUpdate(db);
+
+    customerQueryUpdate.prepare("UPDATE customers SET status = :status WHERE id = :id AND status = :status_can_rent");
+    customerQueryUpdate.bindValue(":status", static_cast<int>(Customer::CustomerStatus::CannotRent));
+    customerQueryUpdate.bindValue(":id", rental.customerId());
+    customerQueryUpdate.bindValue(":status_can_rent", static_cast<int>(Customer::CustomerStatus::CanRent));
+
+    if(!customerQueryUpdate.exec() || customerQueryUpdate.numRowsAffected() == 0){
+        qWarning() << "Cannot add rental to database. Check if the customer hasn't rented the car before.";
+        db.rollback();
+        return false;
+    }
+
+    QSqlQuery query(db);
     query.prepare("INSERT INTO rentals(customer_id, vehicle_id, start_date, end_date, total_cost, status) VALUES (:customer_id, :vehicle_id, :start_date, :end_date, :total_cost, :status)");
     query.bindValue(":customer_id", rental.customerId());
     query.bindValue(":vehicle_id", rental.vehicleId());
@@ -262,7 +282,7 @@ bool DatabaseManager::addRental(Rental& rental){
 }
 
 QList<Rental> DatabaseManager::getAllRentals(){
-    QSqlQuery query;
+    QSqlQuery query(db);
 
     QList<Rental> rentals;
 
@@ -296,7 +316,7 @@ QList<Rental> DatabaseManager::getAllRentals(){
 
 
 bool DatabaseManager::initSchema(){
-    QSqlQuery q;
+    QSqlQuery q(db);
 
     QString createVehicles = R"(
         CREATE TABLE IF NOT EXISTS vehicles (
@@ -342,7 +362,7 @@ bool DatabaseManager::initSchema(){
             surname TEXT NOT NULL, 
             birthdate TEXT NOT NULL, 
             licence TEXT NOT NULL,
-            status TEXT NOT NULL DEFAULT 'ACTIVE'
+            status INTEGER NOT NULL
         )
     )";
     QString createRentals = R"(

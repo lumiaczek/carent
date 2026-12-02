@@ -11,6 +11,8 @@ AddVehicleDialog::AddVehicleDialog(QWidget *parent)
     : QDialog(parent), ui(new Ui::AddVehicleDialog) {
     ui->setupUi(this);
 
+    ui->spinYear->setRange(1920, QDate::currentDate().year());
+
     // Typ pojazdu (0 = PassengerCar, 1 = DeliveryVan)
     ui->comboVehicleType->addItem("Samochód osobowy", static_cast<int>(Vehicle::Type::PassengerCar));
     ui->comboVehicleType->addItem("Samochód dostawczy", static_cast<int>(Vehicle::Type::DeliveryVan));
@@ -51,7 +53,7 @@ AddVehicleDialog::~AddVehicleDialog() {
 void AddVehicleDialog::onSaveClicked() {
     if (ui->editBrand->text().trimmed().isEmpty() ||
         ui->editModel->text().trimmed().isEmpty() ||
-        ui->editPlate->text().trimmed().isEmpty()) {
+        ui->editPlate->text().trimmed().isEmpty() ) {
         QMessageBox::warning(this, "Brakujące dane", "Uzupełnij markę, model oraz numer rejestracyjny.");
         return;
     }
@@ -62,6 +64,7 @@ QSharedPointer<Vehicle> AddVehicleDialog::createVehicle() const {
     const QString brand = ui->editBrand->text().trimmed();
     const QString model = ui->editModel->text().trimmed();
     const QString plate = ui->editPlate->text().trimmed().toUpper();
+    const int year = ui->spinYear->value();
     const auto category = static_cast<Vehicle::Category>(ui->comboCategory->currentData().toInt());
     const double rate = ui->spinDailyRate->value();
     const auto status = Vehicle::Status::Available;
@@ -76,6 +79,7 @@ QSharedPointer<Vehicle> AddVehicleDialog::createVehicle() const {
             brand,
             model,
             plate,
+            year,
             category,
             rate,
             status,
@@ -93,6 +97,7 @@ QSharedPointer<Vehicle> AddVehicleDialog::createVehicle() const {
             brand,
             model,
             plate,
+            year,
             category,
             rate,
             status,

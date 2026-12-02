@@ -42,20 +42,26 @@
      <item row="3" column="0"><widget class="QLabel" name="lblPlate"><property name="text"><string>Rejestracja</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
      <item row="3" column="1"><widget class="QLineEdit" name="editPlate"/></item>
 
-     <item row="4" column="0"><widget class="QLabel" name="lblCategory"><property name="text"><string>Kategoria</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
-     <item row="4" column="1"><widget class="QComboBox" name="comboCategory"/></item>
+     <item row="4" column="0"><widget class="QLabel" name="lblYear"><property name="text"><string>Rocznik</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
 
-     <item row="5" column="0"><widget class="QLabel" name="lblMileage"><property name="text"><string>Przebieg (km)</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
-     <item row="5" column="1"><widget class="QSpinBox" name="spinMileage"><property name="maximum"><number>2000000</number></property></widget></item>
+     <item row="4" column="1">
+     <widget class="QSpinBox" name="spinYear"></widget>
+     </item>
 
-     <item row="6" column="0"><widget class="QLabel" name="lblRate"><property name="text"><string>Cena / dzień (zł)</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
-     <item row="6" column="1"><widget class="QDoubleSpinBox" name="spinDailyRate"><property name="maximum"><double>10000.00</double></property><property name="value"><double>150.00</double></property></widget></item>
+     <item row="5" column="0"><widget class="QLabel" name="lblCategory"><property name="text"><string>Kategoria</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="5" column="1"><widget class="QComboBox" name="comboCategory"/></item>
 
-     <item row="7" column="0"><widget class="QLabel" name="lblFuel"><property name="text"><string>Paliwo</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
-     <item row="7" column="1"><widget class="QComboBox" name="comboFuel"/></item>
+     <item row="6" column="0"><widget class="QLabel" name="lblMileage"><property name="text"><string>Przebieg (km)</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="6" column="1"><widget class="QSpinBox" name="spinMileage"><property name="maximum"><number>2000000</number></property></widget></item>
 
-     <item row="8" column="0"><widget class="QLabel" name="lblTrans"><property name="text"><string>Skrzynia biegów</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
-     <item row="8" column="1"><widget class="QComboBox" name="comboTransmission"/></item>
+     <item row="7" column="0"><widget class="QLabel" name="lblRate"><property name="text"><string>Cena / dzień (zł)</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="7" column="1"><widget class="QDoubleSpinBox" name="spinDailyRate"><property name="maximum"><double>10000.00</double></property><property name="value"><double>150.00</double></property></widget></item>
+
+     <item row="8" column="0"><widget class="QLabel" name="lblFuel"><property name="text"><string>Paliwo</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="8" column="1"><widget class="QComboBox" name="comboFuel"/></item>
+
+     <item row="9" column="0"><widget class="QLabel" name="lblTrans"><property name="text"><string>Skrzynia biegów</string></property><property name="cssClass" stdset="0"><string>CardTitle</string></property></widget></item>
+     <item row="9" column="1"><widget class="QComboBox" name="comboTransmission"/></item>
     </layout>
    </item>
 

@@ -33,7 +33,7 @@ class Vehicle{
 
         Vehicle() = default;
 
-        Vehicle(int id, const QString& brand, const QString& model, const QString& plate, Category cat, double dailyRate, Status status, Transmission transmission, Fuel fuel, int mileage) : m_transmission(transmission), m_fuel(fuel), m_id(id), m_brand(brand), m_model(model), m_plate(plate), m_category(cat), m_status(status), m_dailyRate(dailyRate), m_mileage(mileage){}
+        Vehicle(int id, const QString& brand, const QString& model, const QString& plate, int year, Category cat, double dailyRate, Status status, Transmission transmission, Fuel fuel, int mileage) : m_transmission(transmission), m_fuel(fuel), m_id(id), m_brand(brand), m_model(model), m_plate(plate), m_category(cat), m_status(status), m_dailyRate(dailyRate), m_mileage(mileage), m_year(year){}
 
         virtual ~Vehicle() = default;
 
@@ -47,6 +47,7 @@ class Vehicle{
         Transmission transmission() const {return m_transmission;}
         Fuel fuel() const {return m_fuel;}
         int mileage() const {return m_mileage;}
+        int year() const {return m_year;}
 
 
         void setId(int id){m_id = id;}
@@ -57,6 +58,9 @@ class Vehicle{
         void setStatus(Status status){m_status = status;}
         void increaseMileage(int mileageToAdd) {
             if(mileageToAdd >= 0) m_mileage += mileageToAdd;
+        }
+        void setYear(int year){
+            m_year = year;
         }
 
 
@@ -72,6 +76,6 @@ class Vehicle{
         Category m_category = Category::Economy;
         Status m_status = Status::Available;
         double m_dailyRate = 0.0;
-        int m_mileage;
-
+        int m_mileage = 0;
+        int m_year = 0;
 };

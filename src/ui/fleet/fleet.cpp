@@ -11,6 +11,7 @@
 #include <QTableWidgetItem>
 #include "addVehicleDialog.h"
 #include <QMessageBox>
+#include <QDebug>
 
 namespace carent::ui {
 
@@ -100,6 +101,9 @@ void FleetWidget::renderTable() {
                  : (v->type() == Vehicle::Type::DeliveryVan)  ? "Dostawczy" : "Inny";
 table->setItem(row, 2, new QTableWidgetItem(typeText));
 
+        table->setItem(row, 3, new QTableWidgetItem(QString::number(v->year())));
+
+        qDebug() << "Year (fleet view): " << v->year();
 
         // 4: Przebieg sformatowany ze spacją, np. "26 231 km" (dopasuj v->mileage())
         auto *mileageItem = new QTableWidgetItem();

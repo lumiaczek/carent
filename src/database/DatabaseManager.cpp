@@ -45,7 +45,7 @@ QList<QSharedPointer<Vehicle>> DatabaseManager::getAllVehicles(){
     QSqlQuery query;
 
     QString sql = R"(
-        SELECT v.id, v.type, v.brand, v.model, v.plate, v.category, v.daily_rate, v.status, v.transmission, v.fuel, v.mileage, p.seats, p.trunk_capacity, p.body_class, p.doors, p.has_isofix, c.cargo_volume, c.capacity, c.has_tail_lift, c.height FROM vehicles v LEFT JOIN passenger_cars p ON v.id = p.vehicle_id LEFT JOIN delivery_vans c ON v.id = c.vehicle_id
+        SELECT v.id, v.type, v.brand, v.model, v.plate, v.category, v.daily_rate, v.status, v.transmission, v.fuel, v.mileage, v.year, p.seats, p.trunk_capacity, p.body_class, p.doors, p.has_isofix, c.cargo_volume, c.capacity, c.has_tail_lift, c.height FROM vehicles v LEFT JOIN passenger_cars p ON v.id = p.vehicle_id LEFT JOIN delivery_vans c ON v.id = c.vehicle_id
     )";
 
     if(!query.exec(sql)){
@@ -66,6 +66,8 @@ QList<QSharedPointer<Vehicle>> DatabaseManager::getAllVehicles(){
         Vehicle::Transmission transm = static_cast<Vehicle::Transmission>(query.value("transmission").toInt());
         Vehicle::Fuel fuel = static_cast<Vehicle::Fuel>(query.value("fuel").toInt());
         int mileage = query.value("mileage").toInt();
+        int year = query.value("year").toInt();
+        qDebug() << "Year from database: " << year;
 
         if(typeStr == "PassengerCar"){
             int seats = query.value("seats").toInt();
@@ -74,7 +76,7 @@ QList<QSharedPointer<Vehicle>> DatabaseManager::getAllVehicles(){
             int doors = query.value("doors").toInt();
             bool hasIsofix = static_cast<bool>(query.value("has_isofix").toInt());
 
-            auto car = QSharedPointer<PassengerCar>::create(id, brand, model, plate, cat, dailyRate, stat, seats, doors, hasIsofix, transm, fuel, body_class, mileage);
+            auto car = QSharedPointer<PassengerCar>::create(id, brand, model, plate, year, cat, dailyRate, stat, seats, doors, hasIsofix, transm, fuel, body_class, mileage);
 
             vehicles.append(car);
         }
@@ -84,7 +86,7 @@ QList<QSharedPointer<Vehicle>> DatabaseManager::getAllVehicles(){
             bool has_tail_lift = static_cast<bool>(query.value("has_tail_lift").toInt());
             double height = query.value("height").toDouble();
 
-            auto van = QSharedPointer<DeliveryVan>::create(id, brand, model, plate, cat, dailyRate, stat, transm, fuel, mileage, capacity, cargo_volume, has_tail_lift, height);
+            auto van = QSharedPointer<DeliveryVan>::create(id, brand, model, plate, year, cat, dailyRate, stat, transm, fuel, mileage, capacity, cargo_volume, has_tail_lift, height);
 
             vehicles.append(van);
         }
@@ -100,7 +102,7 @@ bool DatabaseManager::addVehicle(QSharedPointer<Vehicle> v){
     db.transaction();
 
     QSqlQuery query;
-    query.prepare("INSERT INTO vehicles(type, brand, model, plate, category, daily_rate, status, transmission, fuel, mileage)" "VALUES (:type, :brand, :model, :plate, :category, :dailyRate, :status, :transmission, :fuel, :mileage)");
+    query.prepare("INSERT INTO vehicles(type, brand, model, plate, category, daily_rate, status, transmission, fuel, mileage, year)" "VALUES (:type, :brand, :model, :plate, :category, :dailyRate, :status, :transmission, :fuel, :mileage, :year)");
     
     QString typeStr = (v->type() == Vehicle::Type::PassengerCar) ? "PassengerCar" : (v->type() == Vehicle::Type::DeliveryVan ? "DeliveryVan" : "Scooter");
 
@@ -116,6 +118,7 @@ bool DatabaseManager::addVehicle(QSharedPointer<Vehicle> v){
     query.bindValue(":transmission", static_cast<int>(v->transmission()));
     query.bindValue(":fuel", static_cast<int>(v->fuel()));
     query.bindValue(":mileage", v->mileage());
+    query.bindValue(":year", v->year());
 
     if(!query.exec()){
         qWarning() << "Inserting vehicle into database ERROR: " <<  query.lastError().text();
@@ -307,7 +310,8 @@ bool DatabaseManager::initSchema(){
             status INTEGER NOT NULL DEFAULT 0,
             transmission TEXT NOT NULL,
             fuel TEXT NOT NULL,
-            mileage INTEGER
+            mileage INTEGER,
+            year INTEGER
         );
     )";
     QString createPassengerCars = R"(

@@ -324,7 +324,7 @@ QList<Notification> DatabaseManager::getAllNotifications(){
     )";
 
     if(!query.exec(notificationsStr)){
-        qWarning() << "Cannot fetch rentals from database";
+        qWarning() << "Cannot fetch notifications from database" << query.lastError().text();
         return notifications;
     }
 
@@ -344,7 +344,26 @@ QList<Notification> DatabaseManager::getAllNotifications(){
 
     return notifications;
 }
+bool DatabaseManager::addNotification(Notification& notification){
+    QSqlQuery query(db);
 
+    query.prepare("INSERT INTO notifications(type, title, message, entity_id, entity_type, is_read, created_at) VALUES(:type, :title, :message, :entity_id, :entity_type, :is_read, :created_at)");
+    query.bindValue(":type", static_cast<int>(notification.type()));
+    query.bindValue(":title", notification.title());
+    query.bindValue(":message", notification.message());
+    query.bindValue(":entity_id", notification.entity_id());
+    query.bindValue(":entity_type", static_cast<int>(notification.entity()));
+    query.bindValue(":is_read", static_cast<int>(notification.is_read()));
+    query.bindValue(":created_at",notification.created_at().toString(Qt::ISODate));
+
+    if(!query.exec()){
+        qWarning() << "Cannot add notification to database" << query.lastError().text();
+        return false;
+    }
+    notification.setId(query.lastInsertId().toInt());
+    qDebug() << "Notification has been successfully add to database";
+    return true;
+}
 
 bool DatabaseManager::initSchema(){
     QSqlQuery q(db);
@@ -422,7 +441,7 @@ bool DatabaseManager::initSchema(){
         );
     )";
 
-    if(!q.exec(createVehicles) || !q.exec(createCustomers) || !q.exec(createPassengerCars) || !q.exec(createDeliveryVans) || !q.exec(createRentals)){
+    if(!q.exec(createVehicles) || !q.exec(createCustomers) || !q.exec(createPassengerCars) || !q.exec(createDeliveryVans) || !q.exec(createRentals) || !q.exec(createNotifications)){
         qCritical() << "Error while creating tables" << q.lastError().text();
 
         return false;

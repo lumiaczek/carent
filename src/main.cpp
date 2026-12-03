@@ -117,6 +117,16 @@ int main(int argc, char *argv[]) {
         }
     }
 
+    // Test for checking if notifications from database fetch correctly
+    QList<Notification> notifications = db_manager.getAllNotifications();
+    if (notifications.count() == 0) {
+        qWarning() << "No notifications fetched from database";
+    } else {
+        for (Notification notification : notifications) {
+            qDebug() << "Title: " + notification.title() + " fetched from database";
+        }
+    }
+
     QFile styleFile(":/style.qss");
     if (styleFile.open(QFile::ReadOnly | QFile::Text)) {
         QTextStream stream(&styleFile);

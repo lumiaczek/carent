@@ -29,6 +29,8 @@ class Notification{
         const bool is_read() {return m_is_read;}
         const QDateTime created_at() {return m_created_at;}
 
+        void setId(int id){m_id = id;}
+
     private:
         int m_id;
         NotificationType m_type;

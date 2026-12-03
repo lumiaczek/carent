@@ -21,6 +21,7 @@ class DatabaseManager{
         bool addRental(Rental& rental);
         QList<Rental> getAllRentals();
         QList<Notification> getAllNotifications();
+        bool addNotification(Notification& notification);
 
     private:
         DatabaseManager() = default;

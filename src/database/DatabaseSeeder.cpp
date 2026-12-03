@@ -6,6 +6,7 @@
 #include "../core/Rental.h"
 #include <QDate>
 #include <QDebug>
+#include "../core/Notification.h"
 
 void DatabaseSeeder::seedIfEmpty() {
     auto &db = DatabaseManager::instance();
@@ -74,5 +75,11 @@ void DatabaseSeeder::seedIfEmpty() {
     db.addRental(r1);
     db.addRental(r2);
     db.addRental(r3);
+
+    Notification n1(0, Notification::NotificationType::INSPECTION, "Przegląd", "Zbliża się termin badania technicznego", 3, Notification::Entity::VEHICLE, false, QDateTime::currentDateTime());
+    Notification n2(0, Notification::NotificationType::ACCIDENT, "Wypadek", "Pojazd uległ kolizji lub wypadkowi", 1, Notification::Entity::VEHICLE, false, QDateTime::currentDateTime());
+
+    db.addNotification(n1);
+    db.addNotification(n2);
 }
 // /root/.local/share/Carent/test.db

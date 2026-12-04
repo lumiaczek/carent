@@ -22,6 +22,7 @@ public:
     bool addCustomer(Customer &customer);
     bool addRental(Rental &rental);
     bool deleteVehicle(QSharedPointer<Vehicle> vehicle);
+    bool markNotificationAsRead(int notificationId);
 
 signals:
     void dataChanged();

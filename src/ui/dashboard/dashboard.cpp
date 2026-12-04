@@ -6,19 +6,48 @@
 #include <QHeaderView>
 #include <QDate>
 #include <QDateTime>
+#include <QEvent>
 #include <QLabel>
 #include <QPainter>
 #include <QPixmap>
 #include <QPushButton>
+#include <QFont>
 #include <QStyle>
 #include <QTableWidget>
 #include <QVBoxLayout>
 #include "../modals/rentVehicleDialog.h"
 #include <QMessageBox>
+#include <functional>
+#include <utility>
 
 using namespace carent::ui;
 
 namespace {
+
+class NotificationDoubleClickFilter : public QObject {
+public:
+    NotificationDoubleClickFilter(QWidget *row, std::function<void()> callback)
+        : QObject(row), callback(std::move(callback)) {
+        row->installEventFilter(this);
+        for (QWidget *child : row->findChildren<QWidget *>()) {
+            child->installEventFilter(this);
+        }
+    }
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override {
+        Q_UNUSED(watched);
+        if (event->type() != QEvent::MouseButtonDblClick) {
+            return false;
+        }
+
+        callback();
+        return true;
+    }
+
+private:
+    std::function<void()> callback;
+};
 
 QString relativeTimeText(const QDateTime &createdAt) {
     if (!createdAt.isValid()) {
@@ -312,6 +341,14 @@ void DashboardWindow::populateTables() {
         rowLayout->addWidget(timeLabel);
         notificationsLayout->addWidget(row);
         notificationRows.append(row);
+
+        new NotificationDoubleClickFilter(row, [this, notification, title]() {
+            if (!notification.isRead && service->markNotificationAsRead(notification.id)) {
+                QFont readFont = title->font();
+                readFont.setBold(false);
+                title->setFont(readFont);
+            }
+        });
     }
 
     if (data.notifications.isEmpty()) {

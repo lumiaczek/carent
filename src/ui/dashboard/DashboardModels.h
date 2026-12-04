@@ -20,6 +20,7 @@ struct DashboardClientRow{
 };
 
 struct DashboardNotificationRow {
+    int id = 0;
     QString title;
     QString message;
     Notification::NotificationType type = Notification::NotificationType::NEW_RENTAL;

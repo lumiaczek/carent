@@ -280,7 +280,7 @@ bool DatabaseManager::addRental(Rental& rental){
     rental.setId(query.lastInsertId().toInt());
     qDebug() << "Successfully rented " << rental.vehicleId() << " vehicle to " << rental.customerId() << " customer";
 
-    Notification notification(0, Notification::NotificationType::NEW_RENTAL, "Nowe wypożyczenie", "Pojazd został wypożyczony", rental.vehicleId(), Notification::Entity::VEHICLE, false, QDateTime::currentDateTime());
+    Notification notification(0, Notification::NotificationType::NEW_RENTAL, "Nowe wypożyczenie", "Pojazd został wypożyczony", rental.id(), Notification::Entity::RENTAL, false, QDateTime::currentDateTime());
     addNotification(notification);
 
     return db.commit(); 
@@ -366,6 +366,18 @@ bool DatabaseManager::addNotification(Notification& notification){
     }
     notification.setId(query.lastInsertId().toInt());
     qDebug() << "Notification has been successfully add to database";
+    return true;
+}
+
+bool DatabaseManager::executeCustomQuery(QSqlQuery query){
+    if (!query.exec()) {
+        qWarning() << "Cannot mark notification as read:" << query.lastError().text();
+        return false;
+    }
+    if (query.numRowsAffected() == 0) {
+        qWarning() << "Notification not found while marking as read:";
+        return false;
+    }
     return true;
 }
 

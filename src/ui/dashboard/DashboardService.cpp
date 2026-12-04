@@ -2,6 +2,8 @@
 #include "../database/DatabaseManager.h"
 #include <QDate>
 #include <QHash>
+#include <QSqlError>
+#include <QSqlQuery>
 #include <QStringList>
 #include <algorithm>
 
@@ -86,6 +88,7 @@ DashboardData DashboardService::loadDashboardData() const {
         }
 
         result.notifications.append({
+            notification.id(),
             notification.title(),
             notification.message(),
             notification.type(),
@@ -143,6 +146,18 @@ QList<Rental> DashboardService::getRentals() const {
 }
 QList<Notification> DashboardService::getNotifications() const{
     return DatabaseManager::instance().getAllNotifications();
+}
+
+bool DashboardService::markNotificationAsRead(int notificationId) {
+    QSqlQuery query;
+    query.prepare("UPDATE notifications SET is_read = 1 WHERE id = :id");
+    query.bindValue(":id", notificationId);
+
+    if(DatabaseManager::instance().executeCustomQuery(query)){
+        QMetaObject::invokeMethod(this, [this]() { emit dataChanged(); }, Qt::QueuedConnection);
+        return true;
+    }
+    return false;
 }
 
 bool DashboardService::addVehicle(QSharedPointer<Vehicle> vehicle) {

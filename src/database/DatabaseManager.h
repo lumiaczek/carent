@@ -22,6 +22,7 @@ class DatabaseManager{
         QList<Rental> getAllRentals();
         QList<Notification> getAllNotifications();
         bool addNotification(Notification& notification);
+        bool executeCustomQuery(QSqlQuery query);
 
     private:
         DatabaseManager() = default;

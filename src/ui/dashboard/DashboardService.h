@@ -4,6 +4,7 @@
 #include <vehicles/Vehicle.h>
 #include "Customer.h"
 #include "Rental.h"
+#include "Notification.h"
 
 class DashboardService : public QObject {
     Q_OBJECT
@@ -15,6 +16,7 @@ public:
     QList<QSharedPointer<Vehicle>> getVehicles() const;
     QList<Customer> getCustomers() const;
     QList<Rental> getRentals() const;
+    QList<Notification> getNotifications() const;
 
     bool addVehicle(QSharedPointer<Vehicle> vehicle);
     bool addCustomer(Customer &customer);

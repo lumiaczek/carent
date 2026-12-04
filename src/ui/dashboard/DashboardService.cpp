@@ -2,6 +2,8 @@
 #include "../database/DatabaseManager.h"
 #include <QDate>
 #include <QHash>
+#include <QStringList>
+#include <algorithm>
 
 DashboardService::DashboardService(QObject *parent) : QObject(parent) {}
 
@@ -13,6 +15,7 @@ DashboardData DashboardService::loadDashboardData() const {
     const auto vehicles = db.getAllVehicles();
     const auto customers = db.getAllCustomers();
     const auto rentals = db.getAllRentals();
+    const auto notifications = db.getAllNotifications();
 
     QHash<int, QSharedPointer<Vehicle>> vehicleById;
     for(const auto &v : vehicles){
@@ -37,6 +40,61 @@ DashboardData DashboardService::loadDashboardData() const {
     for (const auto &c : customers) {
         customerById.insert(c.id(), c);
     }
+
+    for (Notification notification : notifications) {
+        QString entityDetails;
+        const int entityId = notification.entity_id();
+
+        switch (notification.entity()) {
+        case Notification::Entity::VEHICLE: {
+            const auto vehicle = vehicleById.value(entityId);
+            entityDetails = vehicle
+                ? QString("%1 %2 • %3").arg(vehicle->brand(), vehicle->model(), vehicle->plate())
+                : QString("Pojazd #%1").arg(entityId);
+            break;
+        }
+        case Notification::Entity::CUSTOMER: {
+            const auto customerIt = customerById.constFind(entityId);
+            entityDetails = customerIt != customerById.cend()
+                ? QString("%1 %2").arg(customerIt->name(), customerIt->surname())
+                : QString("Klient #%1").arg(entityId);
+            break;
+        }
+        case Notification::Entity::RENTAL: {
+            const auto rentalIt = std::find_if(rentals.cbegin(), rentals.cend(),
+                [entityId](const Rental &rental) { return rental.id() == entityId; });
+            if (rentalIt == rentals.cend()) {
+                entityDetails = QString("Wynajem #%1").arg(entityId);
+                break;
+            }
+
+            QStringList relatedEntities;
+            const auto vehicle = vehicleById.value(rentalIt->vehicleId());
+            if (vehicle) {
+                relatedEntities.append(
+                    QString("%1 %2 • %3").arg(vehicle->brand(), vehicle->model(), vehicle->plate()));
+            }
+            const auto customerIt = customerById.constFind(rentalIt->customerId());
+            if (customerIt != customerById.cend()) {
+                relatedEntities.append(QString("%1 %2").arg(customerIt->name(), customerIt->surname()));
+            }
+            entityDetails = relatedEntities.isEmpty()
+                ? QString("Wynajem #%1").arg(entityId)
+                : relatedEntities.join(" — ");
+            break;
+        }
+        }
+
+        result.notifications.append({
+            notification.title(),
+            notification.message(),
+            notification.type(),
+            notification.is_read(),
+            entityDetails,
+            notification.created_at()
+        });
+    }
+
     const QDate today = QDate::currentDate();
 
     for(const auto &r : rentals){
@@ -82,6 +140,9 @@ QList<Customer> DashboardService::getCustomers() const {
 
 QList<Rental> DashboardService::getRentals() const {
     return DatabaseManager::instance().getAllRentals();
+}
+QList<Notification> DashboardService::getNotifications() const{
+    return DatabaseManager::instance().getAllNotifications();
 }
 
 bool DashboardService::addVehicle(QSharedPointer<Vehicle> vehicle) {

@@ -675,42 +675,15 @@ Pojazdów</string></property>
              </widget>
             </item>
             <item>
-             <layout class="QHBoxLayout" name="hboxNotif1">
-              <item>
-               <widget class="QLabel" name="iconNotif1">
-                <property name="minimumSize"><size><width>38</width><height>38</height></size></property>
-                <property name="maximumSize"><size><width>38</width><height>38</height></size></property>
-                <property name="alignment"><set>Qt::AlignCenter</set></property>
-                <property name="pixmap"><pixmap resource="resources.qrc">:/icons/warning.svg</pixmap></property>
-                <property name="scaledContents"><bool>false</bool></property>
-                <property name="styleSheet"><string>background: #fef3e6; border-radius: 8px; padding: 9px;</string></property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="lblNotif1">
-                <property name="text"><string>&lt;b&gt;Skoda Octavia&lt;/b&gt; &lt;span style=&quot;color:#888;&quot;&gt;• PO 7M33C&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#888; font-size:12px;&quot;&gt;Przegląd za 6 dni&lt;/span&gt;</string></property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-            <item>
-             <layout class="QHBoxLayout" name="hboxNotif2">
-              <item>
-               <widget class="QLabel" name="iconNotif2">
-                <property name="minimumSize"><size><width>38</width><height>38</height></size></property>
-                <property name="maximumSize"><size><width>38</width><height>38</height></size></property>
-                <property name="alignment"><set>Qt::AlignCenter</set></property>
-                <property name="pixmap"><pixmap resource="resources.qrc">:/icons/bell.svg</pixmap></property>
-                <property name="scaledContents"><bool>false</bool></property>
-                <property name="styleSheet"><string>background: #e8f4fd; border-radius: 8px; padding: 9px;</string></property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="lblNotif2">
-                <property name="text"><string>&lt;b&gt;Hyundai i20&lt;/b&gt; &lt;span style=&quot;color:#888;&quot;&gt;• PO 311MK&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;color:#888; font-size:12px;&quot;&gt;Zakończenie naprawy&lt;/span&gt;</string></property>
-               </widget>
-              </item>
-             </layout>
+             <widget class="QWidget" name="notificationsContainer" native="true">
+              <layout class="QVBoxLayout" name="notificationsListLayout">
+               <property name="spacing"><number>14</number></property>
+               <property name="leftMargin"><number>0</number></property>
+               <property name="topMargin"><number>0</number></property>
+               <property name="rightMargin"><number>0</number></property>
+               <property name="bottomMargin"><number>0</number></property>
+              </layout>
+             </widget>
             </item>
             <item>
              <spacer name="spNotifBottom"><property name="orientation"><enum>Qt::Vertical</enum></property></spacer>

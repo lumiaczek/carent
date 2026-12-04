@@ -4,6 +4,8 @@
 #include <QGraphicsDropShadowEffect>
 #include <QHBoxLayout>
 #include <QHeaderView>
+#include <QDate>
+#include <QDateTime>
 #include <QLabel>
 #include <QPainter>
 #include <QPixmap>
@@ -15,6 +17,36 @@
 #include <QMessageBox>
 
 using namespace carent::ui;
+
+namespace {
+
+QString relativeTimeText(const QDateTime &createdAt) {
+    if (!createdAt.isValid()) {
+        return {};
+    }
+
+    const QDateTime now = QDateTime::currentDateTime();
+    const qint64 secondsAgo = createdAt.secsTo(now);
+    if (secondsAgo < 0) {
+        return "just now";
+    }
+    if (secondsAgo < 60) {
+        return "just now";
+    }
+    if (secondsAgo < 60 * 60) {
+        const qint64 minutes = secondsAgo / 60;
+        return QString("%1 min ago").arg(minutes);
+    }
+    if (secondsAgo < 24 * 60 * 60) {
+        const qint64 hours = secondsAgo / (60 * 60);
+        return QString("%1 %2 ago").arg(hours).arg(hours == 1 ? "hour" : "hours");
+    }
+
+    const qint64 daysAgo = createdAt.date().daysTo(QDate::currentDate());
+    return QString("%1 %2 ago").arg(daysAgo).arg(daysAgo == 1 ? "day" : "days");
+}
+
+} // namespace
 
 DashboardWindow::DashboardWindow(DashboardService *service, QWidget *parent)
     : QMainWindow(parent), ui(new Ui::DashboardWindow), service(service) {
@@ -35,9 +67,6 @@ DashboardWindow::DashboardWindow(DashboardService *service, QWidget *parent)
     ui->iconCosts->setPixmap(colorizeSvgPixmap(":/icons/fuel.svg", QColor("#D64550"), {20, 20}));
     ui->iconClientsKpi->setPixmap(colorizeSvgPixmap(":/icons/user.svg", QColor("#457EAC"), {20, 20}));
     ui->iconRentalsKpi->setPixmap(colorizeSvgPixmap(":/icons/car-front.svg", QColor("#2B95D6"), {20, 20}));
-
-    ui->iconNotif1->setPixmap(colorizeSvgPixmap(":/icons/warning.svg", QColor("#D9822B"), {18, 18}));
-    ui->iconNotif2->setPixmap(colorizeSvgPixmap(":/icons/bell.svg", QColor("#2B95D6"), {18, 18}));
 
     ui->ActionBtnBlue->setIcon(colorizeSvgIcon(":/icons/key-square.svg", Qt::white, {16, 16}));
     ui->ActionBtnGreen->setIcon(colorizeSvgIcon(":/icons/user-add.svg", Qt::white, {16, 16}));
@@ -203,4 +232,92 @@ void DashboardWindow::populateTables() {
 
     ui->lblClientsKpiVal->setText(QString("%1").arg(data.clients.size()));
     ui->lblRentalsKpiVal->setText(QString("%1").arg(data.rentals.size()));
+
+    auto *notificationsLayout = ui->notificationsListLayout;
+    for (QWidget *row : notificationRows) {
+        notificationsLayout->removeWidget(row);
+        delete row;
+    }
+    notificationRows.clear();
+
+    for (const auto &notification : data.notifications) {
+        QString iconPath = ":/icons/bell.svg";
+        QString iconColor = "#2B95D6";
+        QString backgroundColor = "#e8f4fd";
+
+        switch (notification.type) {
+        case Notification::NotificationType::INSPECTION:
+            iconPath = ":/icons/car-front.svg";
+            iconColor = "#000000";
+            backgroundColor = "#fef3e6";
+            break;
+        case Notification::NotificationType::ACCIDENT:
+            iconPath = ":/icons/car-burst-solid-full.svg";
+                iconColor = "#000000";
+                backgroundColor = "#fef3e6";
+                break;
+        case Notification::NotificationType::MALFUNCTION:
+            iconPath = ":/icons/warning.svg";
+            iconColor = "#D9822B";
+            backgroundColor = "#fef3e6";
+            break;
+        case Notification::NotificationType::RENTAL_ENDING:
+        case Notification::NotificationType::NEW_RENTAL:
+            break;
+        }
+
+        auto *row = new QWidget(ui->cardNotifications);
+        auto *rowLayout = new QHBoxLayout(row);
+        rowLayout->setContentsMargins(0, 0, 0, 0);
+        rowLayout->setSpacing(12);
+
+        auto *icon = new QLabel(row);
+        icon->setFixedSize(38, 38);
+        icon->setAlignment(Qt::AlignCenter);
+        icon->setStyleSheet(QString("background: %1; border-radius: 8px;").arg(backgroundColor));
+        icon->setPixmap(colorizeSvgPixmap(iconPath, QColor(iconColor), {18, 18}));
+
+        auto *textLayout = new QVBoxLayout;
+        textLayout->setContentsMargins(0, 0, 0, 0);
+        textLayout->setSpacing(3);
+
+        auto *title = new QLabel(notification.title, row);
+        QFont titleFont = title->font();
+        titleFont.setBold(!notification.isRead);
+        title->setFont(titleFont);
+        title->setTextFormat(Qt::PlainText);
+
+        auto *message = new QLabel(notification.message, row);
+        message->setTextFormat(Qt::PlainText);
+        message->setWordWrap(true);
+        message->setStyleSheet("color: #888; font-size: 12px;");
+
+        textLayout->addWidget(title);
+        textLayout->addWidget(message);
+        if (!notification.entityDetails.isEmpty()) {
+            auto *entityInfo = new QLabel(notification.entityDetails, row);
+            entityInfo->setTextFormat(Qt::PlainText);
+            entityInfo->setWordWrap(true);
+            entityInfo->setStyleSheet("color: #64748b; font-size: 11px;");
+            textLayout->addWidget(entityInfo);
+        }
+
+        rowLayout->addWidget(icon);
+        rowLayout->addLayout(textLayout, 1);
+        auto *timeLabel = new QLabel(relativeTimeText(notification.createdAt), row);
+        timeLabel->setAlignment(Qt::AlignRight | Qt::AlignTop);
+        timeLabel->setStyleSheet("color: #94a3b8; font-size: 11px;");
+
+        timeLabel->setToolTip(notification.createdAt.toString("dd/MM/yyyy HH:mm:ss"));
+        rowLayout->addWidget(timeLabel);
+        notificationsLayout->addWidget(row);
+        notificationRows.append(row);
+    }
+
+    if (data.notifications.isEmpty()) {
+        auto *emptyLabel = new QLabel("Brak powiadomień", ui->notificationsContainer);
+        emptyLabel->setStyleSheet("color: #888;");
+        notificationsLayout->addWidget(emptyLabel);
+        notificationRows.append(emptyLabel);
+    }
 }

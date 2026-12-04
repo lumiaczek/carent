@@ -3,6 +3,7 @@
 #include "track.h"
 #include "../fleet/fleet.h"
 #include <QMainWindow>
+#include <QList>
 #include <QStackedWidget>
 #include <QTableWidget>
 
@@ -26,6 +27,7 @@ private:
     QStackedWidget *stack = nullptr;
     carent::ui::TrackWidget *trackPage = nullptr;
     carent::ui::FleetWidget *fleetPage = nullptr;
+    QList<QWidget *> notificationRows;
     void setupNavigation();
     void setupTable(QTableWidget *table);
     QWidget *createBadge(const QString &text, const QString &bgColor, const QString &textColor);

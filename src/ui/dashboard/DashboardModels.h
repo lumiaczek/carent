@@ -1,6 +1,8 @@
 #pragma once
 #include <QString>
 #include <QList>
+#include <QDateTime>
+#include "Notification.h"
 
 struct DashboardRentalRow
 {
@@ -17,11 +19,20 @@ struct DashboardClientRow{
     bool isActive;
 };
 
+struct DashboardNotificationRow {
+    QString title;
+    QString message;
+    Notification::NotificationType type = Notification::NotificationType::NEW_RENTAL;
+    bool isRead = false;
+    QString entityDetails;
+    QDateTime createdAt;
+};
 
 struct DashboardData
 {
     QList<DashboardClientRow> clients;
     QList<DashboardRentalRow> rentals;
+    QList<DashboardNotificationRow> notifications;
 
     int availableCount = 0;
     int rentedCount = 0;

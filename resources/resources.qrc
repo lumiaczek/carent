@@ -20,6 +20,7 @@
         <file alias="trash.svg">icons/trash.svg</file>
         <file alias="square-pen.svg">icons/square-pen.svg</file>
         <file alias="circle-plus.svg">icons/circle-plus.svg</file>
+        <file alias="car-burst-solid-full">icons/car-burst-solid-full.svg</file>
     </qresource>
     <qresource prefix="/fonts">
         <file alias="Inter.ttf">fonts/Inter.ttf</file>

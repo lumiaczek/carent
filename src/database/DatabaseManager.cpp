@@ -279,6 +279,10 @@ bool DatabaseManager::addRental(Rental& rental){
 
     rental.setId(query.lastInsertId().toInt());
     qDebug() << "Successfully rented " << rental.vehicleId() << " vehicle to " << rental.customerId() << " customer";
+
+    Notification notification(0, Notification::NotificationType::NEW_RENTAL, "Nowe wypożyczenie", "Pojazd został wypożyczony", rental.vehicleId(), Notification::Entity::VEHICLE, false, QDateTime::currentDateTime());
+    addNotification(notification);
+
     return db.commit(); 
 }
 
